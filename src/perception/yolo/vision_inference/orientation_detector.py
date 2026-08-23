@@ -14,8 +14,8 @@ from src.perception.ZED.crop_images import crop_carton_roi
 
 
 MODEL_PATH: str = repo_path("runs/pose/runs/pose_train/chess_board-2/weights/best.pt")
-PREDICTION_OUTPUT_DIR = repo_path("yolo/predictions_setup")
-IMAGE_OUTPUT_DIR = repo_path("yolo/photos_setup")
+PREDICTION_OUTPUT_DIR = repo_path("src/perception/yolo/predictions_setup")
+IMAGE_OUTPUT_DIR = repo_path("src/perception/yolo/photos_setup")
 DEFAULT_CONF: float = 0.5
 
 @dataclass

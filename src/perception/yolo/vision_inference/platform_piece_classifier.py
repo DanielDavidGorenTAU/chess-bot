@@ -14,7 +14,7 @@ from torchvision import transforms
 
 
 DEFAULT_CONF = 0.5
-IMAGE_OUTPUT_DIR = repo_path("yolo/photos_platform")
+IMAGE_OUTPUT_DIR = repo_path("src/perception/yolo/photos_platform")
 MODEL_PATH = repo_path("standalone_chess_model.pt")
 INFERENCE_TRANSFORM = transforms.Compose([
     transforms.Grayscale(num_output_channels=3),

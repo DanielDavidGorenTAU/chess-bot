@@ -45,4 +45,4 @@ def main(image_path="board.jpg", output_file="corners.json"):
         print(f"Error: Expected 4 points, but got {len(clicked_points)}.")
 
 if __name__ == "__main__":
-    main(repo_path("yolo/photos_game/00_20260819_082650_181.png"))
+    main(repo_path("src/perception/yolo/photos_game/00_20260819_082650_181.png"))

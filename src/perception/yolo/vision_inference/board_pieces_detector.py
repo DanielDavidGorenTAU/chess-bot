@@ -24,8 +24,8 @@ MODEL_CONF = {
     ADVANCED: 0.25
 }
 
-PREDICTION_OUTPUT_DIR = repo_path("yolo/predictions_game")
-IMAGE_OUTPUT_DIR = repo_path("yolo/photos_game")
+PREDICTION_OUTPUT_DIR = repo_path("src/perception/yolo/predictions_game")
+IMAGE_OUTPUT_DIR = repo_path("src/perception/yolo/photos_game")
 
 
 class AbsBoardDetector(VisionModel):

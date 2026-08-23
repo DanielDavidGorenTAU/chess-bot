@@ -13,9 +13,9 @@ from src.perception.ZED.cameralib import Camera
 from src.perception.yolo.vision_inference.orientation_detector import *
 
 if __name__ == "__main__":
-    image_path = repo_path("yolo/photos_game/00_20260813_194939_aaa.png")
-    cropped_path = repo_path("yolo/photos_platform/00_20260819_171819_121.png")
-    carton_image_path = repo_path("yolo/photos_setup/00_20260817_220722_406_aaa.png")
+    image_path = repo_path("src/perception/yolo/photos_game/00_20260813_194939_aaa.png")
+    cropped_path = repo_path("src/perception/yolo/photos_platform/00_20260819_171819_121.png")
+    carton_image_path = repo_path("src/perception/yolo/photos_setup/00_20260817_220722_406_aaa.png")
     with Camera() as camera:
         classifier = CNNPieceClassifier(camera = camera)
         classifier.identify_piece(cropped_path)
