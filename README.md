@@ -108,7 +108,7 @@ To transform 3D coordinates from the ZED camera's point cloud into the UR5e robo
 
 Follow these steps to calibrate the camera and the robot:
 
-1. **Validate Robot Points:** Run the calibrator with the robot argument to validate the 4 physical calibration points using the robotic arm:
+1. **Validate Robot Points:** Run the calibrator with the `robot` argument to validate the 4 physical calibration points using the robotic arm:
 ```bash
 python3 dynamic_calibrator.py robot
 ```
@@ -120,7 +120,7 @@ python3 dynamic_calibrator.py camera
 ```text
 [../src/arm/measurements.py]
 ```
-4. **Test the Transformation:** Run the test command to verify the calibration. This commands the robot to move to a target point calculated purely from the camera's vision to ensure the coordinates are perfectly aligned:
+4. **Test the Transformation:** Run the calibrator with the `test` to verify the calibration. This commands the robot to move to a target point calculated purely from the camera's vision to ensure the coordinates are perfectly aligned:
 ```bash
 python3 dynamic_calibrator.py test
 ```
