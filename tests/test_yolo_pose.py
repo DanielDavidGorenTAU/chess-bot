@@ -156,7 +156,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run YOLO pose inference on an image or camera frame.")
     parser.add_argument("--image_path", default="/home/checkmate/Downloads/data_set_carton/tests/img_161_extra.png",
                         help="Path to the input image.")
-    parser.add_argument("--output_dir", default=repo_path("yolo/predictions"),
+    parser.add_argument("--output_dir", default=repo_path("src/perception/yolo/predictions"),
                         help="Directory to save the annotated output.")
     parser.add_argument("--model_path", default=repo_path("runs/pose/runs/pose_train/chess_board-2/weights/best.pt"),
                         help="Path to the YOLO pose model weights.")
