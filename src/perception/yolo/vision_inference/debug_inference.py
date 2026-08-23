@@ -1,4 +1,5 @@
 import cv2
+from common.utils import repo_path
 
 def plot_detections(image_path, coord_file_path):
     """
@@ -43,4 +44,4 @@ def plot_detections(image_path, coord_file_path):
 
 # --- USAGE ---
 if __name__ == "__main__":
-    plot_detections("/home/checkmate/Documents/chess-bot/yolo/photos_game/00_20260817_220907_300.png", "/home/checkmate/Documents/chess-bot/yolo/predictions_game/00_20260817_220907_300.txt")
+    plot_detections(repo_path("yolo/photos_game/00_20260817_220907_300.png"), repo_path("yolo/predictions_game/00_20260817_220907_300.txt"))

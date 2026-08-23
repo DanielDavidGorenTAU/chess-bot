@@ -1,6 +1,7 @@
 from abc import abstractmethod
 from common.enums_and_dicts import *
 from .vision_model import VisionModel
+from common.utils import repo_path
 from common.exceptions import YoloVisionException
 from typing import Optional
 from ultralytics import YOLO
@@ -13,8 +14,8 @@ from torchvision import transforms
 
 
 DEFAULT_CONF = 0.5
-IMAGE_OUTPUT_DIR = "/home/checkmate/Documents/chess-bot/yolo/photos_platform"
-MODEL_PATH = "/home/checkmate/Documents/chess-bot/standalone_chess_model.pt"
+IMAGE_OUTPUT_DIR = repo_path("yolo/photos_platform")
+MODEL_PATH = repo_path("standalone_chess_model.pt")
 INFERENCE_TRANSFORM = transforms.Compose([
     transforms.Grayscale(num_output_channels=3),
     transforms.Resize((224, 224)),

@@ -2,6 +2,7 @@ import os
 import cv2
 import numpy as np
 from abc import ABC, abstractmethod
+from common.utils import repo_path
 from common.enums_and_dicts import Orientation
 from .vision_model import VisionModel
 from typing import Optional, Tuple
@@ -12,9 +13,9 @@ from src.perception.ZED import crop_images
 from src.perception.ZED.crop_images import crop_carton_roi
 
 
-MODEL_PATH: str = "runs/pose/runs/pose_train/chess_board-2/weights/best.pt"
-PREDICTION_OUTPUT_DIR = "/home/checkmate/Documents/chess-bot/yolo/predictions_setup"
-IMAGE_OUTPUT_DIR = "/home/checkmate/Documents/chess-bot/yolo/photos_setup"
+MODEL_PATH: str = repo_path("runs/pose/runs/pose_train/chess_board-2/weights/best.pt")
+PREDICTION_OUTPUT_DIR = repo_path("yolo/predictions_setup")
+IMAGE_OUTPUT_DIR = repo_path("yolo/photos_setup")
 DEFAULT_CONF: float = 0.5
 
 @dataclass

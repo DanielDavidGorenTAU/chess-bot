@@ -8,15 +8,15 @@ import random
 from pathlib import Path
 from abc import ABC, abstractmethod
 from common.enums_and_dicts import  MAX_LIMITS
-#from common.utils import ensure_directories
+from common.utils import repo_path
 
 BINARY = "binary"
 UNARY = "unary"
 ADVANCED = "advanced"
 MODEL_PATHS = {
-    BINARY: "/home/checkmate/Documents/chess-bot/runs/detect/runs/train/chess_board-4/weights/best.pt",
-    UNARY: "/home/checkmate/Documents/chess-bot/runs/detect/runs/train/chess_board-3/weights/best.pt",
-    ADVANCED: "/home/checkmate/Documents/chess-bot/runs/detect/chess_training/run_1/weights/best.pt"
+    BINARY: repo_path("runs/detect/runs/train/chess_board-4/weights/best.pt"),
+    UNARY: repo_path("runs/detect/runs/train/chess_board-3/weights/best.pt"),
+    ADVANCED: repo_path("runs/detect/chess_training/run_1/weights/best.pt"),
 }
 MODEL_CONF = {
     BINARY: 0.4,
@@ -24,8 +24,8 @@ MODEL_CONF = {
     ADVANCED: 0.25
 }
 
-PREDICTION_OUTPUT_DIR = "/home/checkmate/Documents/chess-bot/yolo/predictions_game"
-IMAGE_OUTPUT_DIR = "/home/checkmate/Documents/chess-bot/yolo/photos_game"
+PREDICTION_OUTPUT_DIR = repo_path("yolo/predictions_game")
+IMAGE_OUTPUT_DIR = repo_path("yolo/photos_game")
 
 
 class AbsBoardDetector(VisionModel):

@@ -7,7 +7,7 @@ from common.enums_and_dicts import *
 from common.utils import *
 
 
-CORNERS_FILE = "/home/checkmate/Documents/chess-bot/corners.json"
+CORNERS_FILE = repo_path("corners.json")
 
 
 class Translator(ABC):

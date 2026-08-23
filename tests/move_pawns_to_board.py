@@ -2,6 +2,7 @@ from sys import stdout
 import numpy as np
 from common.utils import OPENED, CLOSED
 from common.enums_and_dicts import PieceType, Orientation
+from common.utils import repo_path
 from src.arm.hardware.abstract_robot_hardware import AbstractRobotHardware
 from src.arm.hardware.mock_robot_hardware import MockRobotHardware
 from src.arm.chessbot import RobotHardware, get_base_and_head_camera_points, get_head_camera_point
@@ -46,7 +47,7 @@ def capture_frame_from_camera(camera) -> np.ndarray:
 if __name__ == "__main__":
     with RobotHardware(log=stdout, flip=True) as hw, Camera() as camera:
         image = capture_frame_from_camera(camera)
-        model = YOLO("/home/checkmate/Documents/chess-bot/runs/pose/runs/pose_train/chess_board-2/weights/best.pt")
+        model = YOLO(repo_path("runs/pose/runs/pose_train/chess_board-2/weights/best.pt"))
         results = model.predict(source=image, imgsz=[320, 960], conf=0.25)[0]
 
         all_points = []

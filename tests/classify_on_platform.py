@@ -3,6 +3,7 @@ import sys
 from PIL import Image
 import torch
 from torchvision import transforms
+from common.utils import repo_path
 
 CLASS_NAMES = [
     "black_bishop", "black_king", "black_knight", "black_pawn", "black_queen", "black_rook",
@@ -16,7 +17,7 @@ transform = transforms.Compose([
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
 ])
 
-def run_standalone_inference(input_path, model_path="/home/checkmate/Documents/chess-bot/standalone_chess_model.pt"):
+def run_standalone_inference(input_path, model_path=repo_path("standalone_chess_model.pt")):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     # Loads entire architecture + fine-tuned weights instantly

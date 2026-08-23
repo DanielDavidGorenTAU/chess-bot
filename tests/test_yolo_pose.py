@@ -6,6 +6,7 @@ import cv2
 import numpy as np
 from pathlib import Path
 from typing import Optional, Union
+from common.utils import repo_path
 from ultralytics import YOLO
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,7 @@ def capture_frame_from_camera() -> np.ndarray:
 def annotate_and_save(
     image_source: Union[str, np.ndarray],
     output_dir: str,
-    model_path: str = "runs/train/chess_board_dense_pose/weights/best.pt",
+    model_path: str = repo_path("runs/train/chess_board_dense_pose/weights/best.pt"),
     conf_threshold: float = 0.25,
     image_name: Optional[str] = None,
 ):
@@ -155,9 +156,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run YOLO pose inference on an image or camera frame.")
     parser.add_argument("--image_path", default="/home/checkmate/Downloads/data_set_carton/tests/img_161_extra.png",
                         help="Path to the input image.")
-    parser.add_argument("--output_dir", default="/home/checkmate/Documents/chess-bot/yolo/predictions",
+    parser.add_argument("--output_dir", default=repo_path("yolo/predictions"),
                         help="Directory to save the annotated output.")
-    parser.add_argument("--model_path", default="/home/checkmate/Documents/chess-bot/runs/pose/runs/pose_train/chess_board-2/weights/best.pt",
+    parser.add_argument("--model_path", default=repo_path("runs/pose/runs/pose_train/chess_board-2/weights/best.pt"),
                         help="Path to the YOLO pose model weights.")
     parser.add_argument("--conf_threshold", type=float, default=0.25,
                         help="Confidence threshold for prediction.")

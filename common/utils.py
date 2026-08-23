@@ -2,6 +2,8 @@ import chess
 from .enums_and_dicts import *
 from collections.abc import Sequence
 from math import hypot
+import os
+import subprocess
 from common.typing import Vector
 
 
@@ -191,3 +193,16 @@ def parse_board_to_int_grid(board: chess.Board):
         grid[row][col] = FEN_TO_INT[piece.symbol()]
     turn = 1 if (board.turn == chess.WHITE) else 0
     return grid, turn
+
+
+_REPO_ROOT = None
+
+def repo_path(path=""):
+    """
+    Gets a file path relative to the chess-bot repo root.
+    Returns the absolute path.
+    """
+    global _REPO_ROOT
+    if _REPO_ROOT is None:
+        _REPO_ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"]).decode("utf-8").strip()
+    return os.path.join(_REPO_ROOT, path)

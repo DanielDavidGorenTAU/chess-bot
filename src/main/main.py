@@ -4,11 +4,12 @@ from factories.board_setup_factory import BoardSetupFactory
 from factories.game_factory import GameFactory
 from factories.init_board_detector_factory import InitDetectorFactory
 from .session import ChessSession
+from common.utils import repo_path
 
 
 if __name__ == "__main__":
     # Load system settings
-    config = AppConfig.load("/home/checkmate/Documents/chess-bot/main/config.yaml")
+    config = AppConfig.load(repo_path("src/main/config.yaml"))
 
     # Instantiate hardware factory (creates shared camera/robot references)
     hw_factory = HardwareFactory(config)
