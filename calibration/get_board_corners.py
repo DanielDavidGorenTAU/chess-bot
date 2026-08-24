@@ -2,6 +2,7 @@ import cv2
 import json
 import numpy as np
 from common.utils import *
+from src.perception.ZED.cameralib import Camera
 
 clicked_points = []
 
@@ -45,4 +46,6 @@ def main(image_path="board.jpg", output_file="corners.json"):
         print(f"Error: Expected 4 points, but got {len(clicked_points)}.")
 
 if __name__ == "__main__":
-    main(repo_path("src/perception/yolo/photos_game/00_20260819_082650_181.png"))
+    with Camera() as camera:
+        path = camera.take_photo("game_photos")
+        main(path)
