@@ -54,6 +54,24 @@
 * torchvision: `[0.28.0]`
 * ur_rtde: `[1.5.0]`
 
+### Download Pre-trained Models
+**must download them before running the project**
+Ensure you have Git LFS installed.
+Clone the models repository:
+```bash
+git clone https://github.com/elad1374/chess-bot-models.git
+```
+Copy the contents of the models/ directory (classify, detect, pose) directly into the runs/ directory of this main project.
+
+The final structure should look like this:
+```text
+chess-bot/
+├── runs/
+│   ├── classify/
+│   ├── detect/
+│   └── pose/
+└── src/
+```
 
 ## Configuration
 
