@@ -61,7 +61,7 @@ Clone the models repository:
 ```bash
 git clone https://github.com/elad1374/chess-bot-models.git
 ```
-Copy the contents of the models/ directory (classify, detect, pose) directly into the runs/ directory of this main project.
+Copy the contents of the models/ directory (classify, detect, pose) directly into the runs/ directory of this project.
 
 The final structure should look like this:
 ```text
