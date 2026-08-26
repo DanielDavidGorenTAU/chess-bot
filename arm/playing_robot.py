@@ -56,7 +56,7 @@ class PlayingArm(PlayingRobot):
         if self.human_color == "white": # flip the board
             self.board_mapper.flip = True
     
-    def _move_piece(self, type=None, start_pos=None, end_pos=None, speed=None, acceleration=None, rz_rotation_start=None, rz_rotation_end=None, move_to_start=True):
+    def _move_piece(self, type=None, start_pos=None, end_pos=None, speed=None, acceleration=None, rz_rotation_start=None, rz_rotation_end=None, move_to_start=True, force_high=False):
         """
         Private method for moving a piece, using the hardware class
         """
@@ -70,9 +70,12 @@ class PlayingArm(PlayingRobot):
         # --- APPLY HEIGHT SAFTEY ---
         if robot.pose[Z] < robot.safe_height:
             robot.move_to(z=robot.safe_height)
-        
-        path_is_clear = self.is_path_clear(start_pos, end_pos, type) 
-        
+
+        if not force_high:
+            path_is_clear = self.is_path_clear(start_pos, end_pos, type) 
+        else:
+            path_is_clear = False
+            
         # --- GET PHYSICAL POSITIONS ---
         start_pos = robot.normalize_pos(start_pos)
         end_pos = robot.normalize_pos(end_pos)
@@ -265,12 +268,12 @@ class PlayingArm(PlayingRobot):
     # "e3" -> "b6" : from square -> square
     # "sP2" -> "b6" : from storage -> square
     # "e3" -> "sP2" : from square -> storage
-    def _execute_movement(self, piece: PieceType, start_pos: Optional[str] = None, end_pos: Optional[str] = None, move_to_start: bool = True):
+    def _execute_movement(self, piece: PieceType, start_pos: Optional[str] = None, end_pos: Optional[str] = None, move_to_start: bool = True, force_high=False):
         start_on_board = self._is_on_board(start_pos)
         end_on_board = self._is_on_board(end_pos)
 
         if start_on_board and end_on_board:                                              # from square -> square
-            self._move_piece(piece, start_pos, end_pos, speed=0.5 ,move_to_start=move_to_start)
+            self._move_piece(piece, start_pos, end_pos, speed=0.5 ,move_to_start=move_to_start, force_high=force_high)
         elif start_on_board and not end_on_board:                                        # from square -> storage
             self._remove_piece(piece, start_pos, end_pos, speed=0.5, move_to_start=move_to_start)
         elif not start_on_board and end_on_board:                                        # from storage -> square
@@ -302,7 +305,7 @@ class PlayingArm(PlayingRobot):
     def castle(self, king_from_square: str, king_to_square: str, rook_from_square: str, rook_to_square: str) -> bool: 
         try:
             self._execute_movement(PieceType.KING, king_from_square, king_to_square, move_to_start=False) # move
-            self._execute_movement(PieceType.ROOK, rook_from_square, rook_to_square)                      # move
+            self._execute_movement(PieceType.ROOK, rook_from_square, rook_to_square, force_high=True)                      # move
             return True
         except Exception as e:
             print(f"[Robot] Castle failed: {type(e).__name__}: {e}")
